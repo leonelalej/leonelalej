@@ -26,8 +26,8 @@
     <text x="386" y="32" text-anchor="end" fill="#60a5fa" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">↗</text>
 
     <text class="ttl" x="20" y="64">MegaByte Maracaibo</text>
-    <text class="dsc" x="20" y="86">Catálogo estático ultrarrápido con búsqueda,</text>
-    <text class="dsc" x="20" y="104">filtros interactivos, lightbox y flujo WhatsApp.</text>
+    <text class="dsc" x="20" y="86">Fast static catalog with instant search,</text>
+    <text class="dsc" x="20" y="104">interactive filters, lightbox &amp; WhatsApp flow.</text>
 
     <g transform="translate(20, 122)">
       <rect x="0" y="0" width="54" height="22" rx="6" fill="#0c1c3b" stroke="#1d4ed8" stroke-opacity="0.6"/>

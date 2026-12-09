@@ -484,10 +484,10 @@ def build_sonic_loop_svg(username: str, metrics: dict) -> str:
     </g>
 
     <!-- Grid Footer & Legend -->
-    <text class="sub" x="{grid_x0:.1f}" y="303">@{user_esc} · Últimas 52 semanas en GitHub</text>
-    <text class="sub" x="{legend_x - 36}" y="303">Menos</text>
+    <text class="sub" x="{grid_x0:.1f}" y="303">@{user_esc} · Last 52 weeks on GitHub</text>
+    <text class="sub" x="{legend_x - 30}" y="303">Less</text>
     {legend_squares}
-    <text class="sub" x="{legend_x + 76}" y="303">Más</text>
+    <text class="sub" x="{legend_x + 76}" y="303">More</text>
   </g>
 
   <!-- Crisp Outer Border -->
@@ -502,10 +502,10 @@ def build_stats_hud_svg(username: str, metrics: dict) -> str:
     user_esc = html.escape(username)
 
     stat_cards = [
-        ("CONTRIBUCIONES", str(metrics["total_contributions"]), "último año", "#38bdf8"),
+        ("CONTRIBUTIONS", str(metrics["total_contributions"]), "past year", "#38bdf8"),
         ("PULL REQUESTS", str(metrics["pull_requests"]), "open source & repos", "#60a5fa"),
-        ("REPOS PÚBLICOS", str(metrics["public_repos"]), "activos en GitHub", "#3b82f6"),
-        ("MEJOR RACHA", f"{metrics['best_streak']}d", f"{metrics['active_days']} días activos", "#fbbf24"),
+        ("PUBLIC REPOS", str(metrics["public_repos"]), "active on GitHub", "#3b82f6"),
+        ("BEST STREAK", f"{metrics['best_streak']}d", f"{metrics['active_days']} active days", "#fbbf24"),
     ]
 
     tiles_svg = []
