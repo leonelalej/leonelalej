@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" fill="none" role="img" aria-label="Microsoft SQL Server">
+  <title>Microsoft SQL Server</title>
+  <rect width="256" height="256" fill="#242938" rx="60"/>
+  <!-- Database Cylinder -->
+  <ellipse cx="128" cy="70" rx="66" ry="22" fill="#EF4444"/>
+  <path d="M62 70v42c0 12.15 29.55 22 66 22s66-9.85 66-22V70c0 12.15-29.55 22-66 22s-66-9.85-66-22Z" fill="#DC2626"/>
+  <path d="M62 118v38c0 12.15 29.55 22 66 22s66-9.85 66-22v-38c0 12.15-29.55 22-66 22s-66-9.85-66-22Z" fill="#B91C1C"/>
+  <!-- Highlight Rim -->
+  <ellipse cx="128" cy="70" rx="52" ry="13" fill="#F87171" fill-opacity=".45"/>
+  <!-- Crisp SQL Badge -->
+  <rect x="64" y="160" width="128" height="46" rx="14" fill="#0F172A" stroke="#EF4444" stroke-width="5"/>
+  <text x="128" y="193" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="2">SQL</text>
+</svg>
