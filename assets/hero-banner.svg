@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 840 196" fill="none" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Leon (@leonelalej) — Full-Stack &amp; Systems Developer</title>
+  <desc id="hero-desc">Electric blue midnight hero banner for Leon, Full-Stack and Systems Developer on Fedora Linux.</desc>
+
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050b18"/>
+      <stop offset="52%" stop-color="#0b1d42"/>
+      <stop offset="100%" stop-color="#061126"/>
+    </linearGradient>
+    <radialGradient id="crestGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#2563eb" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#050b18" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="speedLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="bpGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e3a6e" stroke-width="0.7" opacity="0.35"/>
+    </pattern>
+    <clipPath id="heroClip">
+      <rect x="0.5" y="0.5" width="839" height="195" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .chip { font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em }
+    .name { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; font-size: 50px; font-weight: 800; letter-spacing: -0.02em; fill: #f8fafc }
+    .handle { font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 16px; font-weight: 600; fill: #60a5fa }
+    .role { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; font-size: 15.5px; font-weight: 500; fill: #cbd5e1 }
+    .pill { font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; fill: #93c5fd }
+  </style>
+
+  <g clip-path="url(#heroClip)">
+    <rect width="840" height="196" fill="url(#heroBg)"/>
+    <rect width="840" height="196" fill="url(#bpGrid)"/>
+
+    <!-- Ambient Crest Glow -->
+    <circle cx="722" cy="98" r="132" fill="url(#crestGlow)"/>
+
+    <!-- Subtle Animated Speed Streaks -->
+    <rect x="-180" y="32" width="160" height="1.5" rx="1" fill="url(#speedLine)" opacity="0.55">
+      <animate attributeName="x" from="-180" to="920" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="-240" y="162" width="210" height="2" rx="1" fill="url(#speedLine)" opacity="0.45">
+      <animate attributeName="x" from="-240" to="920" dur="3.4s" begin="1.1s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="-140" y="96" width="120" height="1.2" rx="1" fill="url(#speedLine)" opacity="0.35">
+      <animate attributeName="x" from="-140" to="920" dur="5.0s" begin="2.3s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Top Status Pill -->
+    <g transform="translate(36, 24)">
+      <rect width="242" height="24" rx="12" fill="#09152d" stroke="#1e3a6e"/>
+      <circle cx="15" cy="12" r="3.6" fill="#38bdf8">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text class="chip" x="28" y="15.5" fill="#93c5fd">FEDORA LINUX · MARACAIBO, VE</text>
+    </g>
+
+    <!-- Main Identity -->
+    <text class="name" x="36" y="106">Leon<tspan fill="#38bdf8">.</tspan></text>
+    <text class="handle" x="176" y="102">@leonelalej</text>
+    <text class="role" x="38" y="135">Full-Stack &amp; Systems Developer — Web, Backend, Data &amp; Low-Level</text>
+
+    <!-- Focus Micro-Pills -->
+    <g transform="translate(36, 152)">
+      <rect x="0" y="0" width="92" height="22" rx="6" fill="#0b1a38" stroke="#1d4ed8" stroke-opacity="0.7"/>
+      <text class="pill" x="46" y="14.5" text-anchor="middle">WEB &amp; UI</text>
+
+      <rect x="102" y="0" width="114" height="22" rx="6" fill="#0b1a38" stroke="#1d4ed8" stroke-opacity="0.7"/>
+      <text class="pill" x="159" y="14.5" text-anchor="middle">RUST · C# · C++</text>
+
+      <rect x="226" y="0" width="116" height="22" rx="6" fill="#0b1a38" stroke="#1d4ed8" stroke-opacity="0.7"/>
+      <text class="pill" x="284" y="14.5" text-anchor="middle">SQL &amp; SUPABASE</text>
+
+      <rect x="352" y="0" width="102" height="22" rx="6" fill="#0b1a38" stroke="#1d4ed8" stroke-opacity="0.7"/>
+      <text class="pill" x="403" y="14.5" text-anchor="middle">OPEN SOURCE</text>
+    </g>
+
+    <!-- Right Signature Crest: Electric Blue Speed Ring + Triforce Prism -->
+    <g transform="translate(722, 98)">
+      <!-- Outer Dashed Orbital Ring -->
+      <circle r="66" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="12 8" opacity="0.75">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Inner Speed Arc -->
+      <circle r="54" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="78 260" stroke-linecap="round" opacity="0.9">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="6s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="46" fill="#071229" fill-opacity="0.75" stroke="#1e3a6e" stroke-width="1"/>
+
+      <!-- Geometric Blue Triforce Emblem -->
+      <g transform="translate(0, 3)">
+        <polygon points="0,-30 15,-4 -15,-4" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="-16,-2 -1,24 -31,24" fill="#3b82f6" fill-opacity="0.24" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="16,-2 31,24 1,24" fill="#3b82f6" fill-opacity="0.24" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Border -->
+  <rect x="0.5" y="0.5" width="839" height="195" rx="14" stroke="#1e3a6e" stroke-width="1.2"/>
+</svg>
