@@ -30,14 +30,14 @@
     <rect width="182" height="48" rx="8" fill="#0b152a" stroke="#1b3159"/>
     <rect x="0" y="10" width="3" height="28" rx="1.5" fill="#38bdf8"/>
     <text class="k" x="14" y="18">CONTRIBUTIONS</text>
-    <text class="v" x="14" y="38">60</text>
+    <text class="v" x="14" y="38">98</text>
     <text class="s" x="170" y="37" text-anchor="end">past year</text>
   </g>
   <g transform="translate(214,48)">
     <rect width="182" height="48" rx="8" fill="#0b152a" stroke="#1b3159"/>
     <rect x="0" y="10" width="3" height="28" rx="1.5" fill="#60a5fa"/>
     <text class="k" x="14" y="18">PULL REQUESTS</text>
-    <text class="v" x="14" y="38">4</text>
+    <text class="v" x="14" y="38">24</text>
     <text class="s" x="170" y="37" text-anchor="end">open source &amp; repos</text>
   </g>
   <g transform="translate(22,104)">
@@ -52,7 +52,7 @@
     <rect x="0" y="10" width="3" height="28" rx="1.5" fill="#fbbf24"/>
     <text class="k" x="14" y="18">BEST STREAK</text>
     <text class="v" x="14" y="38">4d</text>
-    <text class="s" x="170" y="37" text-anchor="end">19 active days</text>
+    <text class="s" x="170" y="37" text-anchor="end">20 active days</text>
   </g>
 
   <!-- Right Language Bar -->
