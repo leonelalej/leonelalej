@@ -30,7 +30,7 @@
     <rect width="182" height="48" rx="8" fill="#0b152a" stroke="#1b3159"/>
     <rect x="0" y="10" width="3" height="28" rx="1.5" fill="#38bdf8"/>
     <text class="k" x="14" y="18">CONTRIBUTIONS</text>
-    <text class="v" x="14" y="38">98</text>
+    <text class="v" x="14" y="38">100</text>
     <text class="s" x="170" y="37" text-anchor="end">past year</text>
   </g>
   <g transform="translate(214,48)">
@@ -44,7 +44,7 @@
     <rect width="182" height="48" rx="8" fill="#0b152a" stroke="#1b3159"/>
     <rect x="0" y="10" width="3" height="28" rx="1.5" fill="#3b82f6"/>
     <text class="k" x="14" y="18">PUBLIC REPOS</text>
-    <text class="v" x="14" y="38">3</text>
+    <text class="v" x="14" y="38">4</text>
     <text class="s" x="170" y="37" text-anchor="end">active on GitHub</text>
   </g>
   <g transform="translate(214,104)">
@@ -52,44 +52,44 @@
     <rect x="0" y="10" width="3" height="28" rx="1.5" fill="#fbbf24"/>
     <text class="k" x="14" y="18">BEST STREAK</text>
     <text class="v" x="14" y="38">4d</text>
-    <text class="s" x="170" y="37" text-anchor="end">20 active days</text>
+    <text class="s" x="170" y="37" text-anchor="end">21 active days</text>
   </g>
 
   <!-- Right Language Bar -->
   <rect x="434" y="54" width="382" height="12" rx="6" fill="#10203e"/>
   <g clip-path="url(#langBarClip)">
-    <rect x="434.0" y="54" width="156.0" height="12" fill="#facc15"/><rect x="590.0" y="54" width="122.5" height="12" fill="#3178c6"/><rect x="712.6" y="54" width="40.7" height="12" fill="#f97316"/><rect x="753.3" y="54" width="22.5" height="12" fill="#ff5d01"/><rect x="775.9" y="54" width="21.1" height="12" fill="#6366f1"/><rect x="797.0" y="54" width="19.0" height="12" fill="#38bdf8"/>
+    <rect x="434.0" y="54" width="333.8" height="12" fill="#60a5fa"/><rect x="767.8" y="54" width="16.7" height="12" fill="#facc15"/><rect x="784.5" y="54" width="13.1" height="12" fill="#3178c6"/><rect x="797.6" y="54" width="5.6" height="12" fill="#38bdf8"/><rect x="803.2" y="54" width="4.4" height="12" fill="#f97316"/><rect x="807.6" y="54" width="8.4" height="12" fill="#ff5d01"/>
   </g>
 
   <!-- Right Language Legend -->
   <g transform="translate(434,90)">
-    <circle cx="5" cy="-4" r="4.2" fill="#facc15"/>
-    <text class="ln" x="16" y="0">JavaScript</text>
-    <text class="lp" x="178" y="0" text-anchor="end">40.8%</text>
+    <circle cx="5" cy="-4" r="4.2" fill="#60a5fa"/>
+    <text class="ln" x="16" y="0">C++</text>
+    <text class="lp" x="178" y="0" text-anchor="end">87.4%</text>
   </g>
   <g transform="translate(628,90)">
-    <circle cx="5" cy="-4" r="4.2" fill="#3178c6"/>
-    <text class="ln" x="16" y="0">TypeScript</text>
-    <text class="lp" x="178" y="0" text-anchor="end">32.1%</text>
+    <circle cx="5" cy="-4" r="4.2" fill="#facc15"/>
+    <text class="ln" x="16" y="0">JavaScript</text>
+    <text class="lp" x="178" y="0" text-anchor="end">4.4%</text>
   </g>
   <g transform="translate(434,115)">
-    <circle cx="5" cy="-4" r="4.2" fill="#f97316"/>
-    <text class="ln" x="16" y="0">HTML</text>
-    <text class="lp" x="178" y="0" text-anchor="end">10.7%</text>
+    <circle cx="5" cy="-4" r="4.2" fill="#3178c6"/>
+    <text class="ln" x="16" y="0">TypeScript</text>
+    <text class="lp" x="178" y="0" text-anchor="end">3.4%</text>
   </g>
   <g transform="translate(628,115)">
-    <circle cx="5" cy="-4" r="4.2" fill="#ff5d01"/>
-    <text class="ln" x="16" y="0">Astro</text>
-    <text class="lp" x="178" y="0" text-anchor="end">5.9%</text>
-  </g>
-  <g transform="translate(434,140)">
-    <circle cx="5" cy="-4" r="4.2" fill="#6366f1"/>
-    <text class="ln" x="16" y="0">CSS</text>
-    <text class="lp" x="178" y="0" text-anchor="end">5.5%</text>
-  </g>
-  <g transform="translate(628,140)">
     <circle cx="5" cy="-4" r="4.2" fill="#38bdf8"/>
     <text class="ln" x="16" y="0">Python</text>
-    <text class="lp" x="178" y="0" text-anchor="end">5.0%</text>
+    <text class="lp" x="178" y="0" text-anchor="end">1.5%</text>
+  </g>
+  <g transform="translate(434,140)">
+    <circle cx="5" cy="-4" r="4.2" fill="#f97316"/>
+    <text class="ln" x="16" y="0">HTML</text>
+    <text class="lp" x="178" y="0" text-anchor="end">1.1%</text>
+  </g>
+  <g transform="translate(628,140)">
+    <circle cx="5" cy="-4" r="4.2" fill="#ff5d01"/>
+    <text class="ln" x="16" y="0">Astro</text>
+    <text class="lp" x="178" y="0" text-anchor="end">0.6%</text>
   </g>
 </svg>
