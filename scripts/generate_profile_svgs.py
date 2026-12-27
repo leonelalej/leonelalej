@@ -190,308 +190,77 @@ def contribution_level(count: int, max_day: int) -> int:
 
 
 def build_sonic_loop_svg(username: str, metrics: dict) -> str:
-    width = 840
-    height = 316
+    """Render a calm, continuous racing loop over the real contribution calendar."""
+    from datetime import date
 
-    # Loop-de-Loop geometry
-    cx, cy, r = 472.0, 108.0, 50.0
-    ground_y = cy + r  # 158.0
-    start_x = -26.0
-    end_x = 866.0
-
-    entry_len = cx - start_x           # 498.0
-    loop_len = 2.0 * math.pi * r       # 314.159
-    exit_len = end_x - cx              # 394.0
-    total_len = entry_len + loop_len + exit_len
-    lap_dur = 4.6  # seconds
-    # Start mid-loop at t=0 so Sonic is immediately blazing through the Loop-de-Loop on load!
-    phase = 2.38
-
-    # Smooth C1-continuous Sonic loop path (counterclockwise from 6 o'clock)
-    sonic_path = (
-        f"M {start_x:.1f} {ground_y:.1f} "
-        f"L {cx:.1f} {ground_y:.1f} "
-        f"A {r:.1f} {r:.1f} 0 1 0 {cx:.1f} {cy - r:.1f} "
-        f"A {r:.1f} {r:.1f} 0 1 0 {cx:.1f} {ground_y:.1f} "
-        f"L {end_x:.1f} {ground_y:.1f}"
-    )
-
-    # Golden Rings placed along the straightaway + inside the Loop-de-Loop!
-    # Each entry: (x, y, distance_along_path)
-    rings: list[tuple[float, float, float]] = []
-    # Entry straightaway rings (hovering slightly above ground)
-    for rx in (110.0, 178.0, 246.0):
-        rings.append((rx, ground_y - 12.0, rx - start_x))
-
-    # Loop rings (arcing around the loop at radius r - 6 so Sonic cuts right through!)
-    # Angles in degrees measured counterclockwise from 6 o'clock (bottom = 0 deg, right = 90, top = 180, left = 270)
-    for deg in (72.0, 118.0, 165.0, 212.0, 258.0):
-        rad = math.radians(deg)
-        # In screen coords (+y down): 0 deg = (cx, cy+r), 90 deg = (cx+r, cy), 180 deg = (cx, cy-r), 270 deg = (cx-r, cy)
-        ring_r = r - 5.0
-        rx = cx + ring_r * math.sin(rad)
-        ry = cy + ring_r * math.cos(rad)
-        s = entry_len + (deg / 360.0) * loop_len
-        rings.append((rx, ry, s))
-
-    # Exit straightaway rings
-    for rx in (615.0, 685.0, 755.0):
-        rings.append((rx, ground_y - 12.0, entry_len + loop_len + (rx - cx)))
-
-    ring_elements = []
-    for idx, (rx, ry, dist) in enumerate(rings):
-        f = dist / total_len
-        f_pre = max(0.0, f - 0.012)
-        f_hit = min(0.985, f)
-        f_post = min(0.992, f + 0.022)
-        f_reset = 0.996
-
-        # Ring disappears on collection & respawns next lap
-        ring_elements.append(
-            f"""    <g transform="translate({rx:.1f},{ry:.1f})">
-      <g>
-        <ellipse cx="0" cy="0" rx="6.2" ry="7.4" fill="none" stroke="#d97706" stroke-width="3.0"/>
-        <ellipse cx="0" cy="0" rx="6.2" ry="7.4" fill="none" stroke="#facc15" stroke-width="1.6"/>
-        <ellipse cx="-1.5" cy="-2.2" rx="1.2" ry="1.8" fill="#fef9c3" opacity="0.85"/>
-        <animate attributeName="opacity" dur="{lap_dur}s" begin="-{phase:.2f}s" repeatCount="indefinite"
-          keyTimes="0;{f_pre:.4f};{f_hit:.4f};{f_reset:.4f};1"
-          values="1;1;0;0;1"/>
-      </g>
-      <circle cx="0" cy="0" r="3" fill="none" stroke="#fef08a" stroke-width="1.8" opacity="0">
-        <animate attributeName="opacity" dur="{lap_dur}s" begin="-{phase:.2f}s" repeatCount="indefinite"
-          keyTimes="0;{f_pre:.4f};{f_hit:.4f};{f_post:.4f};1"
-          values="0;0;0.95;0;0"/>
-        <animate attributeName="r" dur="{lap_dur}s" begin="-{phase:.2f}s" repeatCount="indefinite"
-          keyTimes="0;{f_pre:.4f};{f_hit:.4f};{f_post:.4f};1"
-          values="4;4;6;17;4"/>
-      </circle>
-    </g>"""
-        )
-
-    # Checkered ground tiles along y = 162..176 (Blue Hill Zone homage!)
-    checker_rects = []
-    tile = 10
-    for col in range(0, width // tile):
-        x = col * tile
-        for row in range(2):
-            y = 162 + row * 7
-            fill = "#132959" if (col + row) % 2 == 0 else "#0b1836"
-            checker_rects.append(f'<rect x="{x}" y="{y}" width="{tile}" height="7" fill="{fill}"/>')
-
-    # Twinkling stars in upper sky
-    stars_coords = [
-        (42, 56, 1.3, 0.0), (118, 72, 1.0, 0.7), (186, 52, 1.5, 1.3),
-        (264, 68, 1.1, 2.0), (336, 50, 1.4, 0.4), (392, 66, 1.0, 1.8),
-        (562, 54, 1.5, 0.9), (624, 70, 1.1, 2.4), (696, 52, 1.3, 1.1),
-        (768, 64, 1.4, 0.3), (808, 48, 1.0, 1.9), (74, 92, 1.0, 2.2),
-        (660, 92, 1.2, 1.5), (792, 94, 1.1, 0.6),
-    ]
-    star_elements = [
-        f'<circle cx="{sx}" cy="{sy}" r="{sr}" fill="#93c5fd" opacity="0.4">'
-        f'<animate attributeName="opacity" values="0.2;0.9;0.2" dur="{2.4 + (i % 3) * 0.7:.1f}s" begin="{delay}s" repeatCount="indefinite"/>'
-        f"</circle>"
-        for i, (sx, sy, sr, delay) in enumerate(stars_coords)
-    ]
-
-    # Contribution Grid (52-53 weeks x 7 days)
+    width, height = 840, 284
     weeks = metrics["weeks"][-53:]
-    num_weeks = len(weeks)
-    cell = 11.4
-    gap = 3.3
+    cell, gap = 11.4, 3.3
     step = cell + gap
-    grid_w = num_weeks * step - gap
-    grid_x0 = (width - grid_w) / 2.0
-    grid_y0 = 188.0
-
-    grid_cells = []
+    grid_w = max(0, len(weeks) * step - gap)
+    grid_x = (width - grid_w) / 2
+    grid_y = 150
+    cells, month_labels = [], []
+    last_month = None
     for wi, week in enumerate(weeks):
-        gx = grid_x0 + wi * step
-        for di, day in enumerate(week["contributionDays"]):
-            gy = grid_y0 + di * step
+        days = week["contributionDays"]
+        if days:
+            month = date.fromisoformat(days[0]["date"]).strftime("%b")
+            if month != last_month and wi <= len(weeks) - 3:
+                month_labels.append(f'<text class="muted" x="{grid_x + wi * step:.1f}" y="141">{month}</text>')
+                last_month = month
+        for day in days:
+            day_date = date.fromisoformat(day["date"])
+            gx = grid_x + wi * step
+            gy = grid_y + ((day_date.weekday() + 1) % 7) * step
             count = day["contributionCount"]
-            lvl = contribution_level(count, metrics["max_day"])
-            fill = BLUE_TIERS[lvl]
-            stroke = "#182848" if lvl == 0 else "none"
-            extra = ' stroke-width="0.7"' if lvl == 0 else ""
-            date_str = html.escape(day["date"])
-            grid_cells.append(
-                f'<rect x="{gx:.1f}" y="{gy:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="2.4" '
-                f'fill="{fill}" stroke="{stroke}"{extra}><title>{date_str}: {count}</title></rect>'
-            )
+            fill = BLUE_TIERS[contribution_level(count, metrics["max_day"])]
+            cells.append(f'<rect x="{gx:.1f}" y="{gy:.1f}" width="{cell}" height="{cell}" rx="2.8" fill="{fill}"><title>{html.escape(day["date"])}: {count}</title></rect>')
 
-    # Trailing electric-blue Spin-Dash afterimages along sonic_path (inline path= for 100% <img> SMIL support)
-    trails = [
-        (0.24, 6.0, "#1e40af", 0.28),
-        (0.18, 8.0, "#1d4ed8", 0.44),
-        (0.12, 10.2, "#2563eb", 0.62),
-        (0.06, 12.2, "#38bdf8", 0.80),
-    ]
-    trail_elements = []
-    for delay, rad_orb, col, opa in trails:
-        begin = f"-{phase - delay:.2f}s"
-        trail_elements.append(
-            f"""    <circle r="{rad_orb}" fill="{col}" opacity="{opa}" filter="url(#blueGlow)">
-      <animateMotion path="{sonic_path}" dur="{lap_dur}s" begin="{begin}" repeatCount="indefinite" calcMode="linear"/>
-    </circle>"""
-        )
-
-    # Legend squares
-    legend_x = width - 134
-    legend_squares = "".join(
-        f'<rect x="{legend_x + i * 14}" y="294.5" width="10" height="10" rx="2" fill="{col}"/>'
-        for i, col in enumerate(BLUE_TIERS)
-    )
-
-    total_c = metrics["total_contributions"]
-    prs = metrics["pull_requests"]
+    # Closed, continuous figure-eight; motion remains in its own visual zone.
+    track = "M 618 73 C 580 30 527 28 507 64 C 484 106 543 127 580 101 C 614 78 663 21 712 37 C 756 51 759 101 724 113 C 683 128 653 111 618 73 Z"
+    dash = []
+    for phase, radius, color, opacity in ((0.42, 3.0, "#2563eb", 0.27), (0.27, 4.4, "#3b82f6", 0.46), (0.13, 5.8, "#38bdf8", 0.70), (0.0, 7.0, "#e0f2fe", 1.0)):
+        dash.append(f'<circle class="motion" cx="0" cy="0" r="{radius}" fill="{color}" opacity="{opacity}"><animateMotion path="{track}" dur="6.8s" begin="-{phase + 1.4:.2f}s" repeatCount="indefinite"/></circle>')
+    total = metrics["total_contributions"]
     streak = metrics["best_streak"]
-    user_esc = html.escape(username)
-
+    prs = metrics["pull_requests"]
+    user = html.escape(username)
+    legend = "".join(f'<rect x="{707 + i * 14}" y="259" width="10" height="10" rx="2.5" fill="{color}"/>' for i, color in enumerate(BLUE_TIERS))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" role="img" aria-labelledby="sonic-title sonic-desc">
-  <title id="sonic-title">Blue Hill Zone · Sonic Loop Contribution Graph (@{user_esc})</title>
-  <desc id="sonic-desc">Animated electric-blue Sonic spin-dash racing through a Loop-de-Loop collecting golden rings above {user_esc}'s 52-week GitHub contribution graph ({total_c} contributions).</desc>
-
+  <title id="sonic-title">Blue Hill Zone · Contribution loop (@{user})</title>
+  <desc id="sonic-desc">Continuous electric-blue racing loop and real GitHub contribution calendar for @{user}: {total} contributions.</desc>
   <defs>
-    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#050b18"/>
-      <stop offset="55%" stop-color="#0b1a38"/>
-      <stop offset="100%" stop-color="#081226"/>
-    </linearGradient>
-    <radialGradient id="loopAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
-      <stop offset="55%" stop-color="#2563eb" stop-opacity="0.09"/>
-      <stop offset="100%" stop-color="#060d1f" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="trackGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#1d4ed8"/>
-      <stop offset="50%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#1d4ed8"/>
-    </linearGradient>
-    <linearGradient id="sweepBeam" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="blueGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="3.2" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <clipPath id="cardClip">
-      <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12"/>
-    </clipPath>
-    <clipPath id="gridClip">
-      <rect x="{grid_x0:.1f}" y="{grid_y0:.1f}" width="{grid_w:.1f}" height="100"/>
-    </clipPath>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071021"/><stop offset="1" stop-color="#0b1934"/></linearGradient>
+    <linearGradient id="rail" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2563eb"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <clipPath id="raceClip"><rect x="460" y="10" width="330" height="115"/></clipPath>
+    <radialGradient id="halo"><stop stop-color="#2563eb" stop-opacity=".15"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></radialGradient>
   </defs>
-
   <style>
-    .hud {{ font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.06em }}
-    .sub {{ font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; font-size: 11px; fill: #64748b }}
+    .label {{ font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10px; font-weight: 700; letter-spacing: .08em; fill: #93c5fd; }}
+    .headline {{ font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 28px; font-weight: 700; fill: #f1f5f9; }}
+    .muted {{ font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 10.5px; fill: #94a3b8; }}
+    .value {{ font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #bae6fd; }}
+    @media (prefers-reduced-motion: reduce) {{ .motion {{ display: none; }} }}
   </style>
-
-  <!-- Main Clipped Card -->
-  <g clip-path="url(#cardClip)">
-    <rect width="{width}" height="{height}" fill="url(#skyGrad)"/>
-
-    <!-- Starlight Sky -->
-    {"".join(star_elements)}
-
-    <!-- Distant Blue Hill Mountains -->
-    <path d="M 0 162 L 68 118 L 136 146 L 218 106 L 310 150 L 385 122 L 472 156 L 560 112 L 642 144 L 732 104 L 840 148 L 840 162 Z" fill="#0c1b3b"/>
-    <path d="M 0 162 L 105 132 L 195 154 L 290 124 L 372 156 L 520 128 L 615 152 L 710 122 L 840 156 L 840 162 Z" fill="#10234d" opacity="0.85"/>
-
-    <!-- Radial Aura behind Loop-de-Loop -->
-    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="96" fill="url(#loopAura)"/>
-
-    <!-- Top HUD Bar -->
-    <rect x="0" y="0" width="{width}" height="34" fill="#060c1a" fill-opacity="0.72"/>
-    <line x1="0" y1="34" x2="{width}" y2="34" stroke="#1b3159" stroke-width="1"/>
-
-    <!-- Zone Name -->
-    <polygon points="22,12 28,17 22,22 16,17" fill="#38bdf8"/>
-    <text class="hud" x="36" y="21" fill="#e2e8f0">BLUE HILL ZONE</text>
-    <text class="hud" x="148" y="21" fill="#3b82f6">·</text>
-    <text class="hud" x="160" y="21" fill="#fbbf24">ACT 1</text>
-
-    <!-- Live Counters -->
-    <g transform="translate(556, 17)">
-      <circle cx="0" cy="0" r="5" fill="none" stroke="#fbbf24" stroke-width="2"/>
-      <text class="hud" x="11" y="4" fill="#fde047">{total_c} RINGS</text>
-      <text class="hud" x="92" y="4" fill="#334155">|</text>
-      <text class="hud" x="106" y="4" fill="#93c5fd">{prs} PRs</text>
-      <text class="hud" x="158" y="4" fill="#334155">|</text>
-      <text class="hud" x="172" y="4" fill="#38bdf8">STREAK {streak}d</text>
-    </g>
-
-    <!-- Blue Hill Checkered Ground Strip -->
-    {"".join(checker_rects)}
-    <line x1="0" y1="176" x2="{width}" y2="176" stroke="#1b3159" stroke-width="1"/>
-
-    <!-- Sonic Loop-de-Loop Structure -->
-    <!-- Outer Dark Track Band -->
-    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="none" stroke="#0d2252" stroke-width="18"/>
-    <!-- Checkered Speed Pattern on Loop -->
-    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="none" stroke="#1d4ed8" stroke-width="12" stroke-dasharray="10 10"/>
-    <!-- Glowing Outer & Inner Rails -->
-    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r + 9:.1f}" fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.9"/>
-    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r - 9:.1f}" fill="none" stroke="#38bdf8" stroke-width="1.6" opacity="0.8"/>
-
-    <!-- Horizontal Speed Track Rail -->
-    <line x1="0" y1="{ground_y + 4:.1f}" x2="{width}" y2="{ground_y + 4:.1f}" stroke="#1d4ed8" stroke-width="4"/>
-    <line x1="0" y1="{ground_y + 1:.1f}" x2="{width}" y2="{ground_y + 1:.1f}" stroke="url(#trackGrad)" stroke-width="2"/>
-
-    <!-- Dash Panel Boost Chevrons before Loop -->
-    <g transform="translate(332, 152)">
-      <rect x="-4" y="3" width="38" height="6" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
-      <path d="M 2 4 L 7 6 L 2 8 M 11 4 L 16 6 L 11 8 M 20 4 L 25 6 L 20 8" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <animate attributeName="opacity" values="0.45;1;0.45" dur="0.6s" repeatCount="indefinite"/>
-      </path>
-    </g>
-
-    <!-- Collectible Golden Rings -->
-{chr(10).join(ring_elements)}
-
-    <!-- Sonic Spin-Dash Motion Blur Trails -->
-{chr(10).join(trail_elements)}
-
-    <!-- Lead Animated Sonic Spin-Dash Sprite -->
-    <g filter="url(#blueGlow)">
-      <animateMotion path="{sonic_path}" dur="{lap_dur}s" begin="-{phase:.2f}s" repeatCount="indefinite" calcMode="linear" rotate="auto"/>
-      <!-- Spinning Sonic Blue Quills -->
-      <g>
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.18s" repeatCount="indefinite"/>
-        <path d="M 0 -17 L 5 -10 L 13 -13 L 9 -5 L 17 0 L 9 5 L 13 13 L 5 10 L 0 17 L -5 10 L -13 13 L -9 5 L -17 0 L -9 -5 L -13 -13 L -5 -10 Z" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.2"/>
-        <circle cx="0" cy="0" r="11" fill="#2563eb"/>
-        <path d="M -7 -5 A 8.5 8.5 0 0 1 7 -5" fill="none" stroke="#e0f2fe" stroke-width="2.3" stroke-linecap="round"/>
-        <path d="M 7 5 A 8.5 8.5 0 0 1 -7 5" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round"/>
-        <circle cx="0" cy="0" r="4.8" fill="#e0f2fe"/>
-      </g>
-    </g>
-
-    <!-- Real 52-Week GitHub Contribution Grid -->
-    <g>
-      {"".join(grid_cells)}
-    </g>
-
-    <!-- Synchronized Speed-Sweep Light over Grid -->
-    <g clip-path="url(#gridClip)">
-      <rect x="-120" y="{grid_y0:.1f}" width="120" height="102" fill="url(#sweepBeam)">
-        <animate attributeName="x" from="-120" to="{width + 60}" dur="{lap_dur}s" begin="-{phase:.2f}s" repeatCount="indefinite"/>
-      </rect>
-    </g>
-
-    <!-- Grid Footer & Legend -->
-    <text class="sub" x="{grid_x0:.1f}" y="303">@{user_esc} · Last 52 weeks on GitHub</text>
-    <text class="sub" x="{legend_x - 30}" y="303">Less</text>
-    {legend_squares}
-    <text class="sub" x="{legend_x + 76}" y="303">More</text>
-  </g>
-
-  <!-- Crisp Outer Border -->
-  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" stroke="#1e3a6e" stroke-width="1.2"/>
+  <rect x=".5" y=".5" width="839" height="283" rx="12" fill="url(#background)" stroke="#1e3a6e"/>
+  <text class="label" x="30" y="28">BLUE HILL ZONE / ACTIVITY</text>
+  <text class="headline" x="30" y="62">{total:,} contributions</text>
+  <text class="muted" x="31" y="83">A year of building, one commit at a time.</text>
+  <g transform="translate(30 98)"><rect width="102" height="22" rx="5" fill="#102442" stroke="#1e3a6e"/><text class="value" x="10" y="15">{prs:,} PRs</text></g>
+  <g transform="translate(141 98)"><rect width="156" height="22" rx="5" fill="#102442" stroke="#1e3a6e"/><text class="value" x="10" y="15">{streak}d best streak</text></g>
+  <ellipse cx="625" cy="76" rx="156" ry="65" fill="url(#halo)"/>
+  <path d="{track}" stroke="#112d57" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="{track}" stroke="url(#rail)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="618" cy="73" r="5" stroke="#93c5fd" stroke-width="1.4"/>
+  <g clip-path="url(#raceClip)">{"".join(dash)}</g>
+  <path d="M 30 129 H 810" stroke="#1b3159"/>
+  <g>{"".join(month_labels)}</g>
+  <g>{"".join(cells)}</g>
+  <text class="muted" x="30" y="268">@{user} · Last 52 weeks on GitHub</text>
+  <text class="muted" x="674" y="268">Less</text>
+  {legend}
+  <text class="muted" x="778" y="268">More</text>
 </svg>
 """
 
