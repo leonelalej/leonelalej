@@ -206,8 +206,9 @@ def build_sonic_loop_svg(username: str, metrics: dict) -> str:
         days = week["contributionDays"]
         if days:
             month = date.fromisoformat(days[0]["date"]).strftime("%b")
-            if month != last_month and wi <= len(weeks) - 3:
-                month_labels.append(f'<text class="muted" x="{grid_x + wi * step:.1f}" y="141">{month}</text>')
+            if month != last_month:
+                if wi <= len(weeks) - 3 and (wi != 0 or date.fromisoformat(days[0]["date"]).day <= 14):
+                    month_labels.append(f'<text class="muted" x="{grid_x + wi * step:.1f}" y="141">{month}</text>')
                 last_month = month
         for day in days:
             day_date = date.fromisoformat(day["date"])
